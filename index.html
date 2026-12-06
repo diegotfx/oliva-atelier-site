@@ -464,6 +464,11 @@ footer{padding:64px 0 110px;color:var(--muted);font-size:14.5px}
       </button>
       <p style="text-align:center;font-size:13.5px;color:var(--muted);margin:12px 0 0">O pedido é <b style="color:var(--ink)">copiado automaticamente</b>: é só <b style="color:var(--ink)">colar na conversa</b> com @olivaatelierr que vai abrir.</p>
       <button class="btn btn-outline" id="copyBtn" style="width:100%;margin-top:10px">Copiar pedido</button>
+      <div id="orderBox" style="display:none;margin-top:16px">
+        <div class="field" style="margin-top:0"><label for="orderText">Seu pedido, pronto para colar</label>
+        <textarea id="orderText" rows="9" readonly></textarea></div>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5">Se o pedido não colar sozinho no direct, copie o texto acima e cole na conversa com @olivaatelierr.</p>
+      </div>
     </aside>
   </div></div>
 </div></section>
@@ -784,27 +789,61 @@ function orderMessage(){
   L.push("Pode me passar o valor e o prazo? Obrigada!");
   return L.join("\n");
 }
-function copyOrder(done){
-  var txt=orderMessage();
+function fallbackCopy(txt){
+  try{
+    var ta=document.createElement("textarea"); ta.value=txt;
+    ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok=document.execCommand("copy");
+    document.body.removeChild(ta); return !!ok;
+  }catch(e){ return false; }
+}
+function copyText(txt, done){
+  var finished=false;
+  function finish(ok){ if(!finished){ finished=true; done(ok); } }
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); });
-  } else {
-    var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
-    document.body.appendChild(ta); ta.select();
-    var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
-    document.body.removeChild(ta); done(ok);
+    try{
+      var p=navigator.clipboard.writeText(txt);
+      if(p && p.then){ p.then(function(){ finish(true); }, function(){ finish(fallbackCopy(txt)); }); return; }
+      finish(true); return;
+    }catch(e){ finish(fallbackCopy(txt)); return; }
   }
+  finish(fallbackCopy(txt));
+}
+function showOrderBox(txt){
+  document.getElementById("orderText").value=txt;
+  document.getElementById("orderBox").style.display="block";
+}
+function openInstagram(){
+  var a=document.createElement("a");
+  a.href="https://ig.me/m/"+IG_USER; a.target="_blank"; a.rel="noopener";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
 document.getElementById("dmBtn").onclick=function(){
   var name=document.getElementById("custName").value.trim();
   if(!name){ showToast("Escreva seu nome para eu saber quem está encomendando"); document.getElementById("custName").focus(); return; }
-  copyOrder(function(ok){
-    showToast(ok ? "Pedido copiado! Cole na conversa que vai abrir" : "Vou abrir o direct — confira o resumo no botão Copiar pedido");
-    setTimeout(function(){ window.open("https://ig.me/m/"+IG_USER, "_blank"); }, ok?500:0);
-  });
+  var txt=orderMessage();
+  showOrderBox(txt);
+  /* A cópia e a abertura do Instagram começam dentro deste mesmo toque,
+     sem esperar promessa nem setTimeout: é isso que impede o navegador
+     de bloquear a conversa como pop-up e garante o pedido na área de
+     transferência antes da troca de aba. */
+  var copySettled=false;
+  function onCopy(ok){
+    if(copySettled) return; copySettled=true;
+    showToast(ok ? "Pedido copiado! É só colar na conversa que abriu" : "Abri o direct — copie o pedido no quadro abaixo e cole na conversa");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{
+      navigator.clipboard.writeText(txt).then(function(){ onCopy(true); }, function(){ onCopy(fallbackCopy(txt)); });
+    }catch(e){ onCopy(fallbackCopy(txt)); }
+  } else { onCopy(fallbackCopy(txt)); }
+  openInstagram();
 };
 document.getElementById("copyBtn").onclick=function(){
-  copyOrder(function(ok){ showToast(ok ? "Pedido copiado! É só colar no direct" : "Não consegui copiar — tente de novo"); });
+  var txt=orderMessage();
+  showOrderBox(txt);
+  copyText(txt, function(ok){ showToast(ok ? "Pedido copiado! É só colar no direct" : "Não consegui copiar — copie o texto no quadro abaixo"); });
 };
 document.getElementById("calcDeliveryBtn").onclick=function(){
   var street=document.getElementById("addrStreet").value.trim();
