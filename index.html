@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light dark"/>
+<meta name="color-scheme" content="light"/>
 <link rel="icon" href="data:,"/>
 <title>Oliva Atelier — Monte sua encomenda de crochê</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,27 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F7F5EE; --surface:#FFFFFF; --soft:#EFF0E2;
+  color-scheme:light;
+  --bg:#FFFFFF; --surface:#FFFFFF; --soft:#FFFFFF;
   --ink:#2A2D1E; --muted:#62654F; --faint:#979A85;
-  --line:#E3E2CF; --line-strong:#D3D2B9;
-  --accent:#5C6242; --accent-deep:#495031; --accent-soft:#E7E9D4;
-  --olive:#6B7250; --olive-deep:#5C6242; --sage:#B8BD95; --sage-soft:#E9EBD8;
-  --deep:#5C6242; --deep-ink:#F7F5EE; --deep-muted:#D9DBC2;
+  --line:#D9DCC0; --line-strong:#B8BD95;
+  --accent:#5C6242; --accent-deep:#495031; --accent-soft:#FFFFFF;
+  --olive:#6B7250; --olive-deep:#5C6242; --sage:#B8BD95; --sage-soft:#FFFFFF;
+  --deep:#FFFFFF; --deep-ink:#2A2D1E; --deep-muted:#62654F;
   --cream:#F7F5EE;
   --radius:16px; --radius-sm:12px;
   --lift:0 1px 2px rgba(38,40,30,.04),0 10px 28px rgba(38,40,30,.06);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#14150F; --surface:#1E2016; --soft:#1B1D13;
-    --ink:#ECEBE1; --muted:#ACAE9C; --faint:#82846F;
-    --line:#2C2E21; --line-strong:#3E4030;
-    --accent:#B8BD95; --accent-deep:#CBD0AC; --accent-soft:#2C2F1F;
-    --olive:#A9B184; --olive-deep:#C9CCA9; --sage:#B8BD95; --sage-soft:#23261A;
-    --deep:#26291B; --deep-ink:#F1F0E4; --deep-muted:#B4B69E;
-    --cream:#F7F5EE;
-    --lift:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
-  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -49,20 +38,19 @@ section{padding:104px 0}
 #como,#inspiracoes{background:var(--sage-soft)}
 
 /* ---------- Navbar ---------- */
-.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:color-mix(in srgb, var(--deep) 94%, transparent);border-bottom:1px solid rgba(0,0,0,.14)}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo img{height:44px;width:auto;border-radius:8px;display:block}
 .nav{display:flex;gap:4px;align-items:center}
-.nav a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--deep-muted);padding:9px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;transition:color .18s,background .18s}
-.nav a:hover{color:var(--deep-ink);background:rgba(247,245,238,.12)}
-.topbar .btn-accent{background:var(--cream);color:#5C6242;border-color:var(--cream)}
-.topbar .btn-accent:hover{background:#FFFFFF;color:#495031}
+.nav a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted);padding:9px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;transition:color .18s,background .18s}
+.nav a:hover{color:var(--olive-deep);background:#FFFFFF}
+.topbar .btn-accent{background:var(--accent);color:var(--cream);border-color:var(--accent)}
+.topbar .btn-accent:hover{background:var(--accent-deep);color:var(--cream)}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:var(--radius-sm);padding:14px 24px;font-weight:700;font-size:15px;text-decoration:none;min-height:52px;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s;line-height:1.2}
 .btn-accent{background:var(--accent);color:var(--cream)}
-@media(prefers-color-scheme:dark){.btn-accent{color:#26281C}.float-ig svg{fill:#26281C}}
 .btn-accent:hover{background:var(--accent-deep);transform:translateY(-1px)}
 .btn-outline{background:transparent;border-color:var(--line-strong);color:var(--ink)}
 .btn-outline:hover{border-color:var(--ink);transform:translateY(-1px)}
@@ -71,13 +59,12 @@ section{padding:104px 0}
 /* ---------- Hero ---------- */
 .hero{position:relative;padding:88px 0 96px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(560px 380px at 88% -4%, rgba(184,189,149,.38), transparent 62%),
-  radial-gradient(720px 520px at -6% 108%, rgba(176,176,144,.22), transparent 62%)}
+  radial-gradient(560px 380px at 88% -4%, rgba(184,189,149,.14), transparent 62%),
+  radial-gradient(720px 520px at -6% 108%, rgba(184,189,149,.10), transparent 62%)}
 .hero .wrap{position:relative}
 .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
 .pill{display:inline-flex;gap:9px;align-items:center;background:var(--surface);color:var(--olive-deep);border:1px solid var(--line);padding:7px 14px 7px 10px;border-radius:999px;font-size:13px;font-weight:600}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 7px}
-@media(prefers-color-scheme:dark){.pill{color:var(--olive-deep)}}
 .hero h1{font-size:clamp(42px,5.4vw,66px);margin:22px 0 20px}
 .hero h1 .hl{color:var(--olive-deep);background:linear-gradient(transparent 64%, var(--sage) 64%);padding:0 .05em}
 .hero-sub{font-size:18.5px;color:var(--muted);max-width:520px;margin:0 0 30px;line-height:1.6}
@@ -95,7 +82,7 @@ section{padding:104px 0}
 .hero-card{position:absolute;left:20px;bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:15px 17px;max-width:290px;box-shadow:var(--lift)}
 .hero-card b{font-size:14px;letter-spacing:-.01em}
 .hero-card p{font-size:13.5px;color:var(--muted);margin:4px 0 0;line-height:1.5}
-.badge-float{position:absolute;top:18px;right:18px;background:color-mix(in srgb, var(--deep) 88%, transparent);color:var(--deep-ink);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;backdrop-filter:blur(6px)}
+.badge-float{position:absolute;top:18px;right:18px;background:rgba(92,98,66,.92);color:var(--cream);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;backdrop-filter:blur(6px)}
 
 /* ---------- Bento ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
@@ -113,7 +100,6 @@ section{padding:104px 0}
 .bento-photo p{color:#D8D9C8;font-size:15px;margin:0;line-height:1.55}
 .icon-box{width:46px;height:46px;border:1px solid var(--line);border-radius:var(--radius-sm);display:grid;place-items:center;margin-bottom:18px;background:var(--soft)}
 .icon-box svg{width:22px;height:22px;stroke:var(--olive-deep);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(prefers-color-scheme:dark){.icon-box svg{stroke:var(--olive-deep)}}
 
 /* ---------- Steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -160,16 +146,15 @@ section{padding:104px 0}
 .chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .chip:hover{border-color:var(--ink)}
 .chip.active{background:var(--olive-deep);color:#F4F4E8;border-color:var(--olive-deep)}
-@media(prefers-color-scheme:dark){.chip.active{color:#22251A}}
-.preview{background:var(--deep);border-radius:var(--radius);padding:22px;margin:22px 0;color:var(--deep-ink)}
-.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;color:var(--deep-muted)}
+.preview{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:22px 0;color:var(--ink)}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;color:var(--olive)}
 .preview-body{display:flex;gap:20px;align-items:center}
 .preview-photo{flex:0 0 118px}
-.preview-photo img{width:118px;height:118px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.16)}
+.preview-photo img{width:118px;height:118px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--line)}
 .yarn-wrap{display:flex;gap:16px;align-items:center}
-.yarn-ball{width:86px;height:86px;flex:0 0 86px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
-.yarn-names b{display:block;font-size:15.5px;color:#FFFDF4}
-.yarn-names span{font-size:13px;color:var(--deep-muted)}
+.yarn-ball{width:86px;height:86px;flex:0 0 86px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.yarn-names b{display:block;font-size:15.5px;color:var(--ink)}
+.yarn-names span{font-size:13px;color:var(--muted)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin:12px 0 4px}
 .swatch{border:1.5px solid transparent;background:none;padding:4px;border-radius:var(--radius-sm);min-height:44px;transition:border-color .15s,background .15s}
 .swatch i{display:block;width:100%;height:38px;border-radius:9px;border:1px solid rgba(0,0,0,.12);box-shadow:inset -4px -5px 8px rgba(0,0,0,.16), inset 3px 3px 6px rgba(255,255,255,.32)}
@@ -191,6 +176,29 @@ section{padding:104px 0}
 .summary-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line-strong);font-size:14.5px}
 .summary-line span{color:var(--muted)}
 .summary-line b{text-align:right;font-weight:600}
+
+/* ---------- Entrega ---------- */
+.addr-grid{display:grid;grid-template-columns:2fr 1fr;gap:0 12px}
+.addr-grid .field{margin-top:12px}
+.delivery-result{margin-top:14px;background:var(--sage-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;display:none}
+.delivery-result.show{display:block}
+.dr-row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:14.5px;border-bottom:1px dashed var(--line-strong)}
+.dr-row:last-of-type{border-bottom:none}
+.dr-row span{color:var(--muted);flex:0 0 auto}
+.dr-row b{text-align:right;font-weight:600}
+.dr-row .dr-fee{font-size:19px;color:var(--olive-deep);font-weight:800}
+.delivery-status{font-size:13.5px;color:var(--muted);margin-top:10px;min-height:20px;line-height:1.5}
+.origin-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin-bottom:16px;display:flex;gap:18px;align-items:flex-start}
+.origin-card .icon-box{margin-bottom:0;flex:0 0 auto}
+.origin-card h3{font-size:18px;margin:0 0 5px}
+.origin-card p{color:var(--muted);font-size:15px;margin:0;line-height:1.6}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.tier .tier-dist{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);display:block;margin-bottom:8px}
+.tier b{font-size:26px;color:var(--olive-deep);display:block;letter-spacing:-.02em}
+.tier p{color:var(--muted);font-size:13.5px;margin:6px 0 0;line-height:1.5}
+@media(max-width:960px){.tiers{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tiers{grid-template-columns:1fr}.addr-grid{grid-template-columns:1fr}.origin-card{flex-direction:column}}
 .hint{font-size:13.5px;background:var(--sage-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;margin:14px 0;line-height:1.5}
 
 /* ---------- Presets ---------- */
@@ -203,20 +211,20 @@ section{padding:104px 0}
 .preset-body p{color:var(--muted);font-size:14.5px;margin:0 0 16px;line-height:1.55}
 .preset-cta{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;color:var(--accent)}
 
-/* ---------- Testimonials (dark) ---------- */
-.dark-sec{background:var(--deep);color:var(--deep-ink)}
-.dark-sec .sec-head h2{color:var(--deep-ink)}
-.dark-sec .sec-head p{color:var(--deep-muted)}
-.dark-sec .kicker{color:var(--deep-muted)}
+/* ---------- Testimonials ---------- */
+.dark-sec{background:#FFFFFF;color:var(--ink)}
+.dark-sec .sec-head h2{color:var(--olive-deep)}
+.dark-sec .sec-head p{color:var(--muted)}
+.dark-sec .kicker{color:var(--olive)}
 .testis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.testi{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:18px;transition:border-color .2s,background .2s}
-.testi:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
-.testi .stars svg{fill:#D9DBC2}
-.testi blockquote{margin:0;font-size:16.5px;line-height:1.65;color:var(--deep-ink)}
+.testi{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:18px;transition:border-color .2s,box-shadow .2s}
+.testi:hover{border-color:var(--line-strong);box-shadow:var(--lift)}
+.testi .stars svg{fill:var(--accent)}
+.testi blockquote{margin:0;font-size:16.5px;line-height:1.65;color:var(--ink)}
 .testi-who{display:flex;align-items:center;gap:13px;margin-top:auto}
-.testi-who img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.2)}
+.testi-who img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
 .testi-who b{display:block;font-size:15px;line-height:1.3}
-.testi-who span{font-size:13px;color:var(--deep-muted)}
+.testi-who span{font-size:13px;color:var(--muted)}
 
 /* ---------- FAQ ---------- */
 .faq{border-bottom:1px solid var(--line)}
@@ -228,16 +236,16 @@ section{padding:104px 0}
 .faq p{padding:0 6px 24px;color:var(--muted);margin:0;max-width:760px;font-size:15.5px}
 
 /* ---------- Final CTA ---------- */
-.cta-panel{position:relative;background:var(--deep);border:1px solid var(--deep);border-radius:var(--radius);padding:56px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;overflow:hidden;color:var(--deep-ink)}
-.cta-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(480px 300px at 100% 0%, rgba(184,189,149,.28), transparent 60%)}
+.cta-panel{position:relative;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius);padding:56px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;overflow:hidden;color:var(--ink)}
+.cta-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(480px 300px at 100% 0%, rgba(184,189,149,.14), transparent 60%)}
 .cta-panel>*{position:relative}
-.cta-panel h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px;color:var(--deep-ink)}
-.cta-panel p{color:var(--deep-muted);margin:0 0 26px;font-size:17px;max-width:480px}
-.cta-panel .btn-accent{background:var(--cream);color:#5C6242;border-color:var(--cream)}
-.cta-panel .btn-accent:hover{background:#FFFFFF;color:#495031}
-.cta-panel .btn-outline{border-color:rgba(247,245,238,.5);color:var(--deep-ink)}
-.cta-panel .btn-outline:hover{border-color:var(--deep-ink)}
-.cta-panel img{border-radius:var(--radius-sm);height:300px;width:100%;object-fit:cover;border:1px solid rgba(247,245,238,.25)}
+.cta-panel h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px;color:var(--olive-deep)}
+.cta-panel p{color:var(--muted);margin:0 0 26px;font-size:17px;max-width:480px}
+.cta-panel .btn-accent{background:var(--accent);color:var(--cream);border-color:var(--accent)}
+.cta-panel .btn-accent:hover{background:var(--accent-deep);color:var(--cream)}
+.cta-panel .btn-outline{border-color:var(--line-strong);color:var(--ink)}
+.cta-panel .btn-outline:hover{border-color:var(--ink)}
+.cta-panel img{border-radius:var(--radius-sm);height:300px;width:100%;object-fit:cover;border:1px solid var(--line)}
 
 /* ---------- Footer ---------- */
 footer{padding:64px 0 110px;color:var(--muted);font-size:14.5px}
@@ -248,7 +256,7 @@ footer{padding:64px 0 110px;color:var(--muted);font-size:14.5px}
 .foot-links a:hover{color:var(--accent)}
 .float-ig{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 26px rgba(38,40,30,.28);text-decoration:none;transition:transform .18s,background .18s}
 .float-ig:hover{transform:translateY(-2px);background:var(--accent-deep)}
-.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:92px;background:var(--deep);color:var(--deep-ink);padding:13px 20px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center;box-shadow:var(--lift)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:92px;background:var(--accent);color:var(--cream);padding:13px 20px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center;box-shadow:var(--lift)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media(max-width:960px){
@@ -287,7 +295,7 @@ footer{padding:64px 0 110px;color:var(--muted);font-size:14.5px}
 <header class="topbar"><div class="topbar-in">
   <a class="logo" href="#top" aria-label="Oliva Atelier — início"><img src="assets/logo-band.jpg" alt="Oliva Atelier"/></a>
   <nav class="nav">
-    <a href="#beneficios">Diferenciais</a><a href="#pecas">Peças</a><a href="#como">Como funciona</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a>
+    <a href="#beneficios">Diferenciais</a><a href="#pecas">Peças</a><a href="#como">Como funciona</a><a href="#entrega">Entrega</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a>
     <a class="btn btn-accent btn-nav" href="#montar">Montar encomenda</a>
   </nav>
 </div></header>
@@ -414,6 +422,29 @@ footer{padding:64px 0 110px;color:var(--muted);font-size:14.5px}
           <button class="chip" data-occ="Decorar a casa" type="button">Decorar a casa</button>
         </div>
       </div>
+
+      <span class="step-label" style="margin-top:26px">6 · Entrega</span>
+      <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0;line-height:1.55">Digite o endereço de entrega e veja a estimativa de distância, tempo e valor. As encomendas saem do atelier: <b style="color:var(--ink)">Rua Augusto de Mari, 3135 — Guaíra, Curitiba/PR · CEP 80630-010</b>.</p>
+      <div class="addr-grid">
+        <div class="field"><label for="addrStreet">Rua e número *</label><input id="addrStreet" placeholder="Ex.: Rua das Flores, 123" autocomplete="street-address"/></div>
+        <div class="field"><label for="addrCep">CEP</label><input id="addrCep" placeholder="80000-000" inputmode="numeric" autocomplete="postal-code"/></div>
+      </div>
+      <div class="addr-grid">
+        <div class="field"><label for="addrCity">Cidade</label><input id="addrCity" value="Curitiba" autocomplete="address-level2"/></div>
+        <div class="field"><label for="addrDistrict">Bairro</label><input id="addrDistrict" placeholder="Ex.: Batel"/></div>
+      </div>
+      <div class="chiprow" style="margin-top:14px">
+        <button class="chip active" id="calcDeliveryBtn" type="button">Calcular entrega</button>
+        <button class="chip" id="geoBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Usar minha localização</button>
+      </div>
+      <div class="delivery-status" id="deliveryStatus" role="status"></div>
+      <div class="delivery-result" id="deliveryResult">
+        <div class="dr-row"><span>Endereço de entrega</span><b id="drAddr"></b></div>
+        <div class="dr-row"><span>Distância do atelier</span><b id="drDist"></b></div>
+        <div class="dr-row"><span>Tempo estimado de entrega</span><b id="drTime"></b></div>
+        <div class="dr-row"><span>Entrega estimada</span><b class="dr-fee" id="drFee"></b></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5">Distância e valores são <b>estimativas</b> calculadas a partir do endereço. O valor final da entrega é confirmado no direct, junto com o valor e o prazo da sua peça.</p>
+      </div>
     </div>
 
     <aside class="builder-side">
@@ -435,6 +466,24 @@ footer{padding:64px 0 110px;color:var(--muted);font-size:14.5px}
       <button class="btn btn-outline" id="copyBtn" style="width:100%;margin-top:10px">Copiar pedido</button>
     </aside>
   </div></div>
+</div></section>
+
+<section id="entrega" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="kicker">Entrega</span><h2>De onde sai a sua encomenda</h2><p>Todas as peças saem do atelier, em Curitiba. Digite seu endereço no montador e o site calcula a distância até você, o tempo estimado e o valor estimado da entrega.</p></div>
+  <div class="origin-card">
+    <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+    <div>
+      <h3>Endereço do atelier — origem das entregas</h3>
+      <p><b style="color:var(--ink)">Rua Augusto de Mari, 3135 — Guaíra, Curitiba/PR · CEP 80630-010</b><br/>É a partir daqui que medimos a distância até o seu endereço. Prefere retirar pessoalmente ou combinar outro jeito? A gente acerta tudo no direct.</p>
+    </div>
+  </div>
+  <div class="tiers">
+    <div class="tier"><span class="tier-dist">Até 5 km</span><b>R$ 12</b><p>Bairros vizinhos ao atelier, pertinho da gente.</p></div>
+    <div class="tier"><span class="tier-dist">De 5 a 15 km</span><b>R$ 20</b><p>A maior parte de Curitiba, de ponta a ponta.</p></div>
+    <div class="tier"><span class="tier-dist">De 15 a 30 km</span><b>R$ 32</b><p>Região metropolitana: São José dos Pinhais, Pinhais, Colombo e arredores.</p></div>
+    <div class="tier"><span class="tier-dist">Acima de 30 km</span><b>R$ 50</b><p>Estimativa inicial — para outras cidades e estados, combinamos o envio no direct.</p></div>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin:18px 0 0;line-height:1.6">Os valores acima são <b style="color:var(--ink)">estimativas</b> conforme a distância. O valor final da entrega é sempre confirmado no direct do Instagram, junto com o valor e o prazo de produção da sua peça.</p>
 </div></section>
 
 <section id="inspiracoes" style="padding-top:0"><div class="wrap">
@@ -494,7 +543,7 @@ footer{padding:64px 0 110px;color:var(--muted);font-size:14.5px}
 <footer><div class="wrap"><div class="foot-grid">
   <div><b>Oliva Atelier</b> · Crochê artesanal e peças autorais<br/>Encomendas pelo direct do Instagram — feito à mão, ponto a ponto, para você.</div>
   <div class="foot-links">
-    <a href="#pecas">Peças</a><a href="#montar">Montar encomenda</a><a href="#faq">Dúvidas</a>
+    <a href="#pecas">Peças</a><a href="#montar">Montar encomenda</a><a href="#entrega">Entrega</a><a href="#faq">Dúvidas</a>
     <a href="https://www.instagram.com/olivaatelierr" target="_blank" rel="noopener">@olivaatelierr ↗</a>
   </div>
 </div></div></footer>
@@ -569,6 +618,36 @@ var PRESETS = {
 };
 var state = { cat:"bolsa", model:"mao", size:"Média", main:"vinho", accent:null, colorMode:"main", extras:{}, occasion:"Para mim", qty:1 };
 EXTRAS.forEach(function(e){ state.extras[e.id]=false; });
+
+/* ---------- Entrega ---------- */
+var ORIGIN = { lat:-25.47236, lng:-49.28387 }; /* Rua Augusto de Mari, 3135 — Guaíra, Curitiba/PR */
+var delivery = null;
+function fmtBRL(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function fmtKm(km){ return km<10 ? km.toFixed(1).replace(".",",")+" km" : Math.round(km)+" km"; }
+function fmtTime(min){ if(min<60) return "≈ "+min+" min"; var h=Math.floor(min/60), m=min%60; return "≈ "+h+"h"+(m?" "+m+"min":""); }
+function haversineKm(lat1,lon1,lat2,lon2){
+  var R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function feeFor(km){ if(km<=5) return 12; if(km<=15) return 20; if(km<=30) return 32; return 50; }
+function setDeliveryStatus(msg){ document.getElementById("deliveryStatus").textContent=msg; }
+function applyDelivery(lat,lng,addrLabel){
+  var road=haversineKm(ORIGIN.lat,ORIGIN.lng,lat,lng)*1.35;
+  var mins=Math.max(20, Math.round((road/28*60+10)/5)*5);
+  delivery={ km:road, fee:feeFor(road), mins:mins, addr:addrLabel };
+  document.getElementById("drAddr").textContent=addrLabel;
+  document.getElementById("drDist").textContent="≈ "+fmtKm(road);
+  document.getElementById("drTime").textContent=fmtTime(mins);
+  document.getElementById("drFee").textContent=fmtBRL(delivery.fee);
+  document.getElementById("deliveryResult").classList.add("show");
+  renderSummary();
+}
+function clearDelivery(){
+  delivery=null;
+  document.getElementById("deliveryResult").classList.remove("show");
+  renderSummary();
+}
 
 function catObj(){ return CATS.find(function(c){return c.id===state.cat;}); }
 function modelObj(){ return catObj().models.find(function(m){return m.id===state.model;}); }
@@ -659,6 +738,11 @@ function renderSummary(){
     html+="<div class='summary-line'><span>Extra</span><b>"+e.name+"</b></div>";
   });
   html+="<div class='summary-line'><span>Ocasião</span><b>"+state.occasion+"</b></div>";
+  if(delivery){
+    html+="<div class='summary-line'><span>Entrega p/</span><b>"+delivery.addr+"</b></div>";
+    html+="<div class='summary-line'><span>Distância</span><b>≈ "+fmtKm(delivery.km)+" do atelier</b></div>";
+    html+="<div class='summary-line'><span>Entrega (estim.)</span><b>"+fmtBRL(delivery.fee)+"</b></div>";
+  }
   el.innerHTML=html;
 }
 function renderAll(){ renderCats(); renderModels(); renderSizes(); renderSwatches(); renderPreview(); renderSummary(); }
@@ -687,6 +771,15 @@ function orderMessage(){
   if(forWho) L.push("Para quem é: "+forWho);
   if(date){ var p=date.split("-"); L.push("Data desejada: "+p[2]+"/"+p[1]+"/"+p[0]); }
   if(notes) L.push("Detalhes: "+notes);
+  if(delivery){
+    L.push("");
+    L.push("🚚 ENTREGA (estimativa feita pelo site)");
+    L.push("• Endereço de entrega: "+delivery.addr);
+    L.push("• Distância do atelier: ≈ "+fmtKm(delivery.km));
+    L.push("• Tempo estimado: "+fmtTime(delivery.mins));
+    L.push("• Valor estimado da entrega: "+fmtBRL(delivery.fee));
+    L.push("(Sei que é uma estimativa — me confirma o valor final da entrega, por favor.)");
+  }
   L.push("");
   L.push("Pode me passar o valor e o prazo? Obrigada!");
   return L.join("\n");
@@ -713,6 +806,42 @@ document.getElementById("dmBtn").onclick=function(){
 document.getElementById("copyBtn").onclick=function(){
   copyOrder(function(ok){ showToast(ok ? "Pedido copiado! É só colar no direct" : "Não consegui copiar — tente de novo"); });
 };
+document.getElementById("calcDeliveryBtn").onclick=function(){
+  var street=document.getElementById("addrStreet").value.trim();
+  var cep=document.getElementById("addrCep").value.trim();
+  var city=document.getElementById("addrCity").value.trim()||"Curitiba";
+  var district=document.getElementById("addrDistrict").value.trim();
+  if(!street){ setDeliveryStatus("Digite a rua e o número do endereço de entrega para eu calcular."); document.getElementById("addrStreet").focus(); return; }
+  setDeliveryStatus("Buscando o endereço e calculando a distância até o atelier…");
+  var parts=[street]; if(district) parts.push(district); parts.push(city); if(cep) parts.push(cep); parts.push("Brasil");
+  fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q="+encodeURIComponent(parts.join(", ")),{headers:{"Accept":"application/json"}})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data && data.length){
+        var typed=street+(district?", "+district:"")+" — "+city+(cep?" · CEP "+cep:"");
+        applyDelivery(parseFloat(data[0].lat), parseFloat(data[0].lon), typed);
+        setDeliveryStatus("Estimativa pronta! Ela também entrou no resumo da sua encomenda, aqui ao lado.");
+      } else {
+        setDeliveryStatus("Não encontrei esse endereço. Confira a rua, o número e o CEP — ou use o botão “Usar minha localização”.");
+      }
+    })
+    .catch(function(){ setDeliveryStatus("Não consegui buscar o endereço agora. Tente de novo em instantes, ou use o botão “Usar minha localização”."); });
+};
+document.getElementById("geoBtn").onclick=function(){
+  if(!navigator.geolocation){ setDeliveryStatus("Seu navegador não oferece localização — digite o endereço acima que eu calculo do mesmo jeito."); return; }
+  setDeliveryStatus("Pegando a sua localização…");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    applyDelivery(pos.coords.latitude, pos.coords.longitude, "Minha localização atual");
+    setDeliveryStatus("Estimativa pronta a partir da sua localização!");
+  }, function(){
+    setDeliveryStatus("Não consegui acessar a sua localização. Digite o endereço acima que eu calculo do mesmo jeito.");
+  }, {timeout:10000});
+};
+["addrStreet","addrCep","addrCity","addrDistrict"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){
+    if(delivery){ clearDelivery(); setDeliveryStatus("Endereço alterado — toque em “Calcular entrega” para atualizar a estimativa."); }
+  });
+});
 document.getElementById("modeMain").onclick=function(){ state.colorMode="main"; renderSwatches(); };
 document.getElementById("modeAccent").onclick=function(){ state.colorMode="accent"; renderSwatches(); };
 document.getElementById("surpriseBtn").onclick=function(){
