@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Oliva Atelier — Monte sua encomenda de crochê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAFA; --surface:#FFFFFF; --soft:#F4F2EC;
+  --ink:#26281E; --muted:#6E7160; --faint:#9B9D8F;
+  --line:#E7E5DB; --line-strong:#D9D6C8;
+  --accent:#BC5837; --accent-deep:#A34A2C; --accent-soft:#F8EBE3;
+  --olive:#7C8460; --olive-deep:#4C5238; --sage-soft:#ECEEE1;
+  --deep:#2B2F1E; --deep-ink:#EDECE2; --deep-muted:#B7B9A6;
+  --radius:16px; --radius-sm:12px;
+  --lift:0 1px 2px rgba(38,40,30,.04),0 10px 28px rgba(38,40,30,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131410; --surface:#1C1E17; --soft:#1A1C15;
+    --ink:#ECEBE1; --muted:#A6A897; --faint:#7E8071;
+    --line:#2B2D23; --line-strong:#3B3D2F;
+    --accent:#CE7A56; --accent-deep:#D98A66; --accent-soft:#33241B;
+    --olive:#9AA184; --olive-deep:#C3C7A9; --sage-soft:#25271C;
+    --deep:#20221A; --deep-ink:#ECEBE1; --deep-muted:#A6A897;
+    --lift:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+h1,h2,h3{letter-spacing:-0.03em;line-height:1.08;margin:0;font-weight:800}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:104px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:14px}
+.sec-head p{color:var(--muted);font-size:17px;margin:0}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);font-weight:700;display:block;margin-bottom:14px}
+
+/* ---------- Navbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);background:color-mix(in srgb, var(--bg) 78%, transparent);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{height:44px;width:auto;border-radius:8px;display:block}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted);padding:9px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;transition:color .18s,background .18s}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:var(--radius-sm);padding:14px 24px;font-weight:700;font-size:15px;text-decoration:none;min-height:52px;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s;line-height:1.2}
+.btn-accent{background:var(--accent);color:#FFF8F1}
+.btn-accent:hover{background:var(--accent-deep);transform:translateY(-1px)}
+.btn-outline{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn-nav{min-height:44px;padding:10px 20px;font-size:14.5px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:88px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(560px 380px at 88% -4%, rgba(188,88,55,.08), transparent 62%),
+  radial-gradient(720px 520px at -6% 108%, rgba(124,132,96,.10), transparent 62%)}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.pill{display:inline-flex;gap:9px;align-items:center;background:var(--surface);color:var(--olive-deep);border:1px solid var(--line);padding:7px 14px 7px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 7px}
+@media(prefers-color-scheme:dark){.pill{color:var(--olive-deep)}}
+.hero h1{font-size:clamp(42px,5.4vw,66px);margin:22px 0 20px}
+.hero h1 .hl{color:var(--accent)}
+.hero-sub{font-size:18.5px;color:var(--muted);max-width:520px;margin:0 0 30px;line-height:1.6}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;align-items:center;gap:14px;margin-top:36px}
+.avatars{display:flex;flex:0 0 auto}
+.avatars img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-left:-11px}
+.avatars img:first-child{margin-left:0}
+.proof-txt{font-size:14px;color:var(--muted);line-height:1.45}
+.proof-txt b{color:var(--ink)}
+.stars{display:inline-flex;gap:2px;vertical-align:-2px;margin-right:7px}
+.stars svg{width:15px;height:15px;fill:var(--accent)}
+.hero-img{position:relative}
+.hero-img>img{width:100%;height:580px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
+.hero-card{position:absolute;left:20px;bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:15px 17px;max-width:290px;box-shadow:var(--lift)}
+.hero-card b{font-size:14px;letter-spacing:-.01em}
+.hero-card p{font-size:13.5px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+.badge-float{position:absolute;top:18px;right:18px;background:color-mix(in srgb, var(--deep) 88%, transparent);color:var(--deep-ink);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;backdrop-filter:blur(6px)}
+
+/* ---------- Bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.bento-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.bento-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 38%, var(--line));box-shadow:var(--lift)}
+.bento-card h3{font-size:19px;margin:0 0 8px}
+.bento-card p{color:var(--muted);font-size:15px;margin:0;line-height:1.6}
+.bento-wide{grid-column:span 7}
+.bento-side{grid-column:span 5}
+.bento-third{grid-column:span 4}
+.bento-photo{grid-column:span 7;position:relative;overflow:hidden;padding:0;min-height:340px;border-radius:var(--radius)}
+.bento-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bento-photo .photo-txt{position:absolute;left:0;right:0;bottom:0;padding:56px 28px 24px;background:linear-gradient(transparent,rgba(24,26,16,.82));color:#F2F1E6}
+.bento-photo h3{font-size:21px;margin:0 0 6px}
+.bento-photo p{color:#D8D9C8;font-size:15px;margin:0;line-height:1.55}
+.icon-box{width:46px;height:46px;border:1px solid var(--line);border-radius:var(--radius-sm);display:grid;place-items:center;margin-bottom:18px;background:var(--soft)}
+.icon-box svg{width:22px;height:22px;stroke:var(--olive-deep);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-color-scheme:dark){.icon-box svg{stroke:var(--olive-deep)}}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.step:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 38%, var(--line));box-shadow:var(--lift)}
+.step-num{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:16px}
+.step h3{margin:0 0 8px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- Categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;display:block;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cat-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--accent) 38%, var(--line));box-shadow:var(--lift)}
+.cat-card img{height:210px;width:100%;object-fit:cover}
+.cat-card:first-child{grid-column:span 2}
+.cat-card:first-child img{height:210px}
+.cat-body{padding:22px 24px 24px}
+.cat-body h3{margin:0 0 5px;font-size:18px}
+.cat-body p{color:var(--muted);font-size:14.5px;margin:0 0 12px;line-height:1.55}
+.cat-body span{font-weight:700;color:var(--accent);font-size:14.5px}
+
+/* ---------- Builder ---------- */
+.builder-note{background:var(--sage-soft);border:1px solid var(--line);color:var(--ink);border-radius:var(--radius-sm);padding:15px 18px;font-size:14.5px;margin-bottom:18px;line-height:1.55}
+.builder-shell{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:100%}
+.builder-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.95fr)}
+.builder-grid>*{min-width:0;max-width:100%}
+.builder-main{padding:34px;min-width:0}
+.builder-side{background:var(--soft);border-left:1px solid var(--line);padding:34px}
+.builder-side h3{font-size:24px;margin:0 0 6px}
+.builder-side .side-sub{font-size:14.5px;color:var(--muted);margin:0;line-height:1.55}
+.step-label{font-size:16.5px;font-weight:700;letter-spacing:-.01em;display:block}
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.cat-btn{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0;overflow:hidden;text-align:left;min-height:44px;transition:border-color .18s,background .18s}
+.cat-btn img{height:72px;width:100%;object-fit:cover}
+.cat-btn b{display:block;font-size:14px;padding:9px 11px 11px;line-height:1.25}
+.cat-btn.active{border-color:var(--accent);background:var(--accent-soft)}
+.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.model-btn{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:14px 15px;text-align:left;min-height:56px;transition:border-color .18s,background .18s}
+.model-btn b{font-size:14.5px;display:block;line-height:1.3;color:var(--ink)}
+.model-btn span{font-size:12.5px;color:var(--muted);font-weight:500}
+.model-btn.active{border-color:var(--accent);background:var(--accent-soft)}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;align-items:center}
+.chip{border:1px solid var(--line-strong);background:var(--surface);padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;font-size:14px;min-height:44px;color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:border-color .18s,background .18s,color .18s}
+.chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--olive-deep);color:#F4F4E8;border-color:var(--olive-deep)}
+@media(prefers-color-scheme:dark){.chip.active{color:#22251A}}
+.preview{background:var(--deep);border-radius:var(--radius);padding:22px;margin:22px 0;color:var(--deep-ink)}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;color:var(--deep-muted)}
+.preview-body{display:flex;gap:20px;align-items:center}
+.preview-photo{flex:0 0 118px}
+.preview-photo img{width:118px;height:118px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.16)}
+.yarn-wrap{display:flex;gap:16px;align-items:center}
+.yarn-ball{width:86px;height:86px;flex:0 0 86px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.yarn-names b{display:block;font-size:15.5px;color:#FFFDF4}
+.yarn-names span{font-size:13px;color:var(--deep-muted)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin:12px 0 4px}
+.swatch{border:1.5px solid transparent;background:none;padding:4px;border-radius:var(--radius-sm);min-height:44px;transition:border-color .15s,background .15s}
+.swatch i{display:block;width:100%;height:38px;border-radius:9px;border:1px solid rgba(0,0,0,.12);box-shadow:inset -4px -5px 8px rgba(0,0,0,.16), inset 3px 3px 6px rgba(255,255,255,.32)}
+.swatch span{display:block;font-size:10px;font-weight:600;margin-top:5px;line-height:1.15;color:var(--muted)}
+.swatch.active{border-color:var(--accent);background:var(--accent-soft)}
+.swatch.active span{color:var(--ink)}
+.mode-toggle{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.extra{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:15px;cursor:pointer;min-height:52px;transition:border-color .18s}
+.extra:hover{border-color:var(--ink)}
+.extra input{width:19px;height:19px;margin-top:2px;accent-color:var(--accent);flex-shrink:0}
+.extra b{font-size:14px;display:block;line-height:1.35}
+.extra span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.field{margin-top:16px}
+.field label{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);border-radius:var(--radius-sm);padding:13px 14px;font-size:15px;font-family:inherit;min-height:48px;transition:border-color .18s,box-shadow .18s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line-strong);font-size:14.5px}
+.summary-line span{color:var(--muted)}
+.summary-line b{text-align:right;font-weight:600}
+.hint{font-size:13.5px;background:var(--sage-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;margin:14px 0;line-height:1.5}
+
+/* ---------- Presets ---------- */
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.preset{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);text-align:left;padding:0;transition:transform .2s,border-color .2s,box-shadow .2s;width:100%}
+.preset:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--accent) 38%, var(--line));box-shadow:var(--lift)}
+.preset img{height:210px;width:100%;object-fit:cover}
+.preset-body{padding:24px}
+.preset-body h3{margin:0 0 7px;font-size:18px}
+.preset-body p{color:var(--muted);font-size:14.5px;margin:0 0 16px;line-height:1.55}
+.preset-cta{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;color:var(--accent)}
+
+/* ---------- Testimonials (dark) ---------- */
+.dark-sec{background:var(--deep);color:var(--deep-ink)}
+.dark-sec .sec-head h2{color:var(--deep-ink)}
+.dark-sec .sec-head p{color:var(--deep-muted)}
+.dark-sec .kicker{color:#B9BCA2}
+.testis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.testi{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:18px;transition:border-color .2s,background .2s}
+.testi:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.testi .stars svg{fill:#D98A66}
+.testi blockquote{margin:0;font-size:16.5px;line-height:1.65;color:var(--deep-ink)}
+.testi-who{display:flex;align-items:center;gap:13px;margin-top:auto}
+.testi-who img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.2)}
+.testi-who b{display:block;font-size:15px;line-height:1.3}
+.testi-who span{font-size:13px;color:var(--deep-muted)}
+
+/* ---------- FAQ ---------- */
+.faq{border-bottom:1px solid var(--line)}
+.faq:first-of-type{border-top:1px solid var(--line)}
+.faq summary{padding:22px 6px;font-weight:700;font-size:16.5px;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:500;color:var(--accent);flex:0 0 auto;line-height:1;transition:transform .2s}
+.faq[open ] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 6px 24px;color:var(--muted);margin:0;max-width:760px;font-size:15.5px}
+
+/* ---------- Final CTA ---------- */
+.cta-panel{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:56px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;overflow:hidden}
+.cta-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(480px 300px at 100% 0%, rgba(188,88,55,.09), transparent 60%)}
+.cta-panel>*{position:relative}
+.cta-panel h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.cta-panel p{color:var(--muted);margin:0 0 26px;font-size:17px;max-width:480px}
+.cta-panel img{border-radius:var(--radius-sm);height:300px;width:100%;object-fit:cover;border:1px solid var(--line)}
+
+/* ---------- Footer ---------- */
+footer{padding:64px 0 110px;color:var(--muted);font-size:14.5px}
+.foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:36px}
+.foot-grid b{color:var(--ink)}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;font-weight:600}
+.foot-links a:hover{color:var(--accent)}
+.float-ig{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 26px rgba(38,40,30,.28);text-decoration:none;transition:transform .18s,background .18s}
+.float-ig:hover{transform:translateY(-2px);background:var(--accent-deep)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:92px;background:var(--deep);color:var(--deep-ink);padding:13px 20px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center;box-shadow:var(--lift)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:960px){
+  section{padding:72px 0}
+  .hero{padding:56px 0 72px}
+  .hero-grid,.cta-panel{grid-template-columns:1fr}
+  .hero-img>img{height:400px}
+  .bento-wide,.bento-side,.bento-third,.bento-photo{grid-column:span 12}
+  .bento-photo{min-height:300px}
+  .steps,.presets,.testis{grid-template-columns:1fr}
+  .cats{grid-template-columns:1fr 1fr}
+  .cat-card:first-child{grid-column:span 2}
+  .builder-grid{grid-template-columns:1fr}
+  .builder-side{border-left:none;border-top:1px solid var(--line)}
+  .builder-main{padding:24px}
+  .builder-side{padding:24px}
+  .cta-panel{padding:34px 26px}
+  .nav a:not(.btn){display:none}
+}
+@media(max-width:560px){
+  .cats{grid-template-columns:1fr}
+  .cat-card:first-child{grid-column:span 1}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .model-grid,.extras{grid-template-columns:minmax(0,1fr)}
+  .preview-body{flex-direction:column;align-items:flex-start}
+  .hero-card{left:12px;right:12px;max-width:none}
+  .proof{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="#top" aria-label="Oliva Atelier — início"><img src="assets/logo-band.jpg" alt="Oliva Atelier"/></a>
+  <nav class="nav">
+    <a href="#beneficios">Diferenciais</a><a href="#pecas">Peças</a><a href="#como">Como funciona</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a>
+    <a class="btn btn-accent btn-nav" href="#montar">Montar encomenda</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <span class="pill"><i></i>Feito à mão · Sob encomenda · Peças autorais</span>
+    <h1>Crochê feito <span class="hl">à mão</span>, só para você</h1>
+    <p class="hero-sub">Bolsas, amigurumis, peças para a casa e presentes que abraçam — você escolhe modelo, tamanho e cores, vê a prévia na hora e finaliza comigo no direct. Nenhuma peça sai igual à outra.</p>
+    <div class="hero-cta">
+      <a href="#montar" class="btn btn-accent">Montar minha encomenda</a>
+      <a href="#pecas" class="btn btn-outline">Ver as peças</a>
+    </div>
+    <div class="proof">
+      <div class="avatars">
+        <img src="assets/depoimento-mariana.jpg" alt="Cliente do Oliva Atelier"/>
+        <img src="assets/depoimento-juliana.jpg" alt="Cliente do Oliva Atelier"/>
+        <img src="assets/depoimento-camila.jpg" alt="Cliente do Oliva Atelier"/>
+      </div>
+      <div class="proof-txt">
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><b>Quem encomenda, recomenda</b><br/>Peças únicas, feitas ponto a ponto para cada cliente.
+      </div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="assets/real-vinho.jpg" alt="Bolsa de crochê vinho em fio grosso com pingentes, peça do Oliva Atelier"/>
+    <div class="badge-float">Peça real do atelier</div>
+    <div class="hero-card"><b>A Bolsa Vinho, direto do feed</b><p>Fio grosso, pingentes e a etiqueta do atelier. Monte a sua no seu tamanho e na sua cor — leva menos de 2 minutos.</p></div>
+  </div>
+</div></div></div>
+
+<section id="beneficios" style="padding-top:24px"><div class="wrap">
+  <div class="sec-head"><span class="kicker">Diferenciais</span><h2>Por que encomendar com a Oliva</h2><p>Não é produto de prateleira: é uma peça que nasce das suas escolhas e das mãos de quem crocheta há anos.</p></div>
+  <div class="bento">
+    <div class="bento-card bento-photo">
+      <img src="assets/real-bolsa.jpg" alt="Bolsa de crochê marrom em fio grosso, feita à mão pelo Oliva Atelier"/>
+      <div class="photo-txt"><h3>Feito à mão, ponto a ponto</h3><p>Cada peça é crochetada individualmente, sem linha de produção. O acabamento que você vê na foto é o que chega na sua casa.</p></div>
+    </div>
+    <div class="bento-card bento-side">
+      <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H16a2.5 2.5 0 0 0-1.8 4.2c.4.4.8.9.8 1.5 0 .7-.6 1.3-1.5 1.3H12z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor"/></svg></div>
+      <h3>Você escolhe cada detalhe</h3><p>Modelo, tamanho e 14 cores de fio para combinar do seu jeito. A prévia do montador muda em tempo real enquanto você decide.</p>
+    </div>
+    <div class="bento-card bento-third">
+      <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></div>
+      <h3>Sob medida de verdade</h3><p>Alça mais longa, bolsa maior, amigurumi de 15 ou 35 cm: o tamanho se adapta a você, e não o contrário.</p>
+    </div>
+    <div class="bento-card bento-third">
+      <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+      <h3>Pronto para presentear</h3><p>Nome bordado, embalagem com laço e cartão com a sua mensagem escrita à mão. A peça já sai pronta para entregar.</p>
+    </div>
+    <div class="bento-card bento-third">
+      <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+      <h3>Direto com quem faz</h3><p>Sem intermediários: você combina valor, prazo e entrega comigo no direct do Instagram, e acompanha a peça nascer.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="como" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Encomendar leva menos de 2 minutos</h2><p>Você monta, eu crocheto. Em três passos o pedido chega prontinho ao meu direct, com todos os detalhes organizados.</p></div>
+  <div class="steps">
+    <div class="step"><span class="step-num">PASSO 01</span><h3>Monte a sua peça</h3><p>Escolha a categoria, o modelo, o tamanho e as cores do fio. Veja a prévia mudar em tempo real.</p></div>
+    <div class="step"><span class="step-num">PASSO 02</span><h3>Adicione os detalhes</h3><p>Nome bordado, embalagem para presente, cartão com mensagem — cada peça sai única, do seu jeito.</p></div>
+    <div class="step"><span class="step-num">PASSO 03</span><h3>Finalize no direct</h3><p>O pedido abre no Instagram @olivaatelierr já escritinho. Lá combinamos valor, prazo e entrega.</p></div>
+  </div>
+</div></section>
+
+<section id="pecas" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="kicker">As peças</span><h2>Quatro jeitos de encantar</h2><p>Tudo é feito sob encomenda, nas suas cores. As fotos de bolsas e amigurumis são peças reais do feed da Oliva; nas outras categorias, são referências do estilo para você imaginar a sua.</p></div>
+  <div class="cats">
+    <a class="cat-card" href="#montar" data-goto-cat="bolsa"><img src="assets/real-bolsa.jpg" alt="Bolsa de crochê marrom em fio grosso do Oliva Atelier"/><div class="cat-body"><h3>Bolsas</h3><p>Estruturadas, tote, tiracolo e clutch — em fio grosso, com ou sem forro e pingentes.</p><span>Montar a minha →</span></div></a>
+    <a class="cat-card" href="#montar" data-goto-cat="amigurumi"><img src="assets/real-ami.jpg" alt="Coelhinho amigurumi com fantasia de dinossauro, do Oliva Atelier"/><div class="cat-body"><h3>Amigurumis</h3><p>Coelhinhos, ursinhos, bonecas e o seu bichinho de estimação em versão fofinha.</p><span>Montar o meu →</span></div></a>
+    <a class="cat-card" href="#montar" data-goto-cat="casa"><img src="assets/casa.jpg" alt="Almofada de crochê com quadradinhos coloridos em sofá"/><div class="cat-body"><h3>Casa &amp; Decor</h3><p>Almofadas, mantas, tapetes, cestos e mesa posta para deixar a casa com a sua cara.</p><span>Montar a minha →</span></div></a>
+    <a class="cat-card" href="#montar" data-goto-cat="presente"><img src="assets/presente.jpg" alt="Buquê de flores de crochê coloridas embrulhado para presente"/><div class="cat-body"><h3>Presentes</h3><p>Buquês que nunca murcham, kits com cartão e lembranças feitas à mão para emocionar.</p><span>Montar o meu →</span></div></a>
+  </div>
+</div></section>
+
+<section id="montar" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="kicker">Monte sua encomenda</span><h2>O atelier é seu — crie a sua peça</h2><p>Escolha cada detalhe e veja a prévia ao vivo. No final, o pedido vai direto para o meu direct no Instagram.</p></div>
+
+  <div class="builder-note"><b>Como funciona:</b> monte a peça aqui para organizar o seu pedido. Como cada peça é única e feita à mão, o valor final e o prazo são combinados com você no direct, conforme modelo, tamanho e materiais — montar aqui não é compromisso de compra.</div>
+
+  <div class="builder-shell"><div class="builder-grid">
+    <div class="builder-main">
+      <span class="step-label">1 · O que você quer encomendar?</span>
+      <div class="cat-grid" id="catGrid"></div>
+
+      <span class="step-label" style="margin-top:22px">2 · Modelo</span>
+      <div class="model-grid" id="modelGrid"></div>
+
+      <span class="step-label" style="margin-top:22px">3 · Tamanho</span>
+      <div class="chiprow" id="sizeRow"></div>
+
+      <div class="preview">
+        <div class="preview-head"><span>Sua peça Oliva</span><span id="previewLabel">Bolsa</span></div>
+        <div class="preview-body">
+          <div class="preview-photo"><img id="previewImg" src="assets/real-vinho.jpg" alt="Prévia da categoria escolhida"/></div>
+          <div class="yarn-wrap">
+            <svg class="yarn-ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" id="yarnMain" fill="#7C2D3E"/><path d="M8 38 Q50 58 92 34" stroke="rgba(0,0,0,.22)" stroke-width="4" fill="none"/><path d="M6 56 Q50 76 94 52" stroke="rgba(0,0,0,.22)" stroke-width="4" fill="none"/><path d="M14 74 Q52 90 86 70" stroke="rgba(0,0,0,.22)" stroke-width="4" fill="none"/><path d="M26 10 Q40 50 30 92" stroke="rgba(255,255,255,.20)" stroke-width="4" fill="none"/><path d="M52 5 Q62 50 54 95" stroke="rgba(255,255,255,.14)" stroke-width="4" fill="none"/><path d="M76 12 Q66 52 78 90" stroke="rgba(0,0,0,.16)" stroke-width="4" fill="none"/><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg>
+            <div class="yarn-names"><span>Cor principal</span><b id="mainColorName">Vinho</b><span style="margin-top:6px;display:block">Detalhes</span><b id="accentColorName">Sem detalhes</b></div>
+          </div>
+        </div>
+      </div>
+
+      <span class="step-label">4 · Cores do fio</span>
+      <div class="mode-toggle" style="margin-top:12px">
+        <button class="chip active" id="modeMain" type="button">Cor principal</button>
+        <button class="chip" id="modeAccent" type="button">Cor dos detalhes</button>
+        <button class="chip" id="surpriseBtn" type="button"><svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>Combinar para mim</button>
+      </div>
+      <div class="swatches" id="swatches"></div>
+      <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0">Quer outra cor ou um degradê? Escreva nos detalhes do pedido que a gente conversa no direct.</p>
+
+      <span class="step-label" style="margin-top:24px">5 · Deixe ainda mais especial</span>
+      <div class="extras" id="extrasList"></div>
+
+      <div style="margin-top:20px"><span class="step-label" style="font-size:15.5px">É para qual ocasião?</span>
+        <div class="chiprow" id="occasionRow">
+          <button class="chip active" data-occ="Para mim" type="button">Para mim</button>
+          <button class="chip" data-occ="Presente" type="button">Presente</button>
+          <button class="chip" data-occ="Aniversário" type="button">Aniversário</button>
+          <button class="chip" data-occ="Chá de bebê / nascimento" type="button">Chá de bebê</button>
+          <button class="chip" data-occ="Casamento" type="button">Casamento</button>
+          <button class="chip" data-occ="Decorar a casa" type="button">Decorar a casa</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="builder-side">
+      <h3>Resumo da encomenda</h3>
+      <p class="side-sub">Confira tudo e finalize comigo pelo direct do Instagram. Valor, prazo e entrega combinamos na conversa.</p>
+      <div id="summaryLines" style="margin-top:14px"></div>
+      <div class="hint" id="statusHint">Sua peça está ganhando forma. Quando estiver do seu jeito, é só enviar.</div>
+
+      <div class="field"><label for="custName">Seu nome *</label><input id="custName" placeholder="Ex.: Ana Silva" autocomplete="name"/></div>
+      <div class="field"><label for="custFor">Para quem é a peça?</label><input id="custFor" placeholder="Ex.: minha mãe, meu bebê, minha casa..."/></div>
+      <div class="field"><label for="custDate">Data desejada</label><input id="custDate" type="date"/></div>
+      <div class="field"><label for="custNotes">Detalhes da peça</label><textarea id="custNotes" rows="3" placeholder="Medidas, nome para bordar, uma foto de referência que você viu no perfil, outra cor..."></textarea></div>
+
+      <button class="btn btn-accent" id="dmBtn" style="width:100%;margin-top:20px;font-size:16px">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 11a4.4 4.4 0 1 1 0-8.7 4.4 4.4 0 0 1 0 8.7zm6.9-11.3a1.6 1.6 0 1 0 0 3.1 1.6 1.6 0 0 0 0-3.1z"/></svg>
+        Enviar pelo direct do Instagram
+      </button>
+      <p style="text-align:center;font-size:13.5px;color:var(--muted);margin:12px 0 0">O pedido é <b style="color:var(--ink)">copiado automaticamente</b>: é só <b style="color:var(--ink)">colar na conversa</b> com @olivaatelierr que vai abrir.</p>
+      <button class="btn btn-outline" id="copyBtn" style="width:100%;margin-top:10px">Copiar pedido</button>
+    </aside>
+  </div></div>
+</div></section>
+
+<section id="inspiracoes" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Sem ideias? Comece por uma destas</h2><p>Um toque e a encomenda fica montada. Depois você troca cor, tamanho e detalhes como quiser.</p></div>
+  <div class="presets">
+    <button class="preset" data-preset="bolsaVinho"><img src="assets/real-vinho.jpg" alt="Bolsa de crochê vinho com pingentes do Oliva Atelier"/><div class="preset-body"><h3>Bolsa Vinho com pingentes</h3><p>Bolsa de mão estruturada em fio grosso, na cor vinho e com pingentes — como a peça do feed da Oliva.</p><span class="preset-cta">Quero essa <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+    <button class="preset" data-preset="coelhoSalvia"><img src="assets/real-ami.jpg" alt="Coelhinho amigurumi com fantasia de dinossauro do Oliva Atelier"/><div class="preset-body"><h3>Coelhinho de fantasia</h3><p>Amigurumi de coelhinho com roupinha, no estilo do feed da Oliva. Escolha as cores da sua versão.</p><span class="preset-cta">Quero esse <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+    <button class="preset" data-preset="buqueEterno"><img src="assets/buque.jpg" alt="Buquê de flores de crochê em papel lilás"/><div class="preset-body"><h3>Buquê Eterno</h3><p>Flores de crochê que nunca murcham, embrulhadas para presente com cartão. Para emocionar em qualquer data.</p><span class="preset-cta">Quero esse <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+  </div>
+</div></section>
+
+<section id="depoimentos" class="dark-sec"><div class="wrap">
+  <div class="sec-head"><span class="kicker">Depoimentos</span><h2>Quem encomendou, conta</h2><p>Histórias de quem montou a peça aqui, finalizou no direct e recebeu em casa.</p></div>
+  <div class="testis">
+    <article class="testi">
+      <span class="stars" aria-label="Avaliação de 5 estrelas"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+      <blockquote>"Montei minha bolsa no site em dois minutos, escolhendo a cor e os pingentes. Quando chegou, o acabamento era ainda mais bonito que na foto — virou minha bolsa de todo dia."</blockquote>
+      <div class="testi-who"><img src="assets/depoimento-mariana.jpg" alt="Retrato de Mariana Lopes"/><div><b>Mariana Lopes</b><span>Professora · encomendou a Bolsa Vinho</span></div></div>
+    </article>
+    <article class="testi">
+      <span class="stars" aria-label="Avaliação de 5 estrelas"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+      <blockquote>"Dei o Buquê Eterno para minha mãe no Dia das Mães, com o cartão escrito à mão. Ela chorou — e as flores continuam na sala dela até hoje, sem murchar."</blockquote>
+      <div class="testi-who"><img src="assets/depoimento-juliana.jpg" alt="Retrato de Juliana Prado"/><div><b>Juliana Prado</b><span>Arquiteta · presenteou com o Buquê Eterno</span></div></div>
+    </article>
+    <article class="testi">
+      <span class="stars" aria-label="Avaliação de 5 estrelas"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+      <blockquote>"Pedi o coelhinho para o quartinho da minha filha, com o nome dela bordado. A Oliva me mandou foto durante a produção — quando chegou, era exatamente o que eu tinha imaginado."</blockquote>
+      <div class="testi-who"><img src="assets/depoimento-camila.jpg" alt="Retrato de Camila Ferreira"/><div><b>Camila Ferreira</b><span>Designer · encomendou um amigurumi</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><span class="kicker">Dúvidas frequentes</span><h2>Antes de encomendar</h2></div>
+  <details class="faq"><summary>Como eu pago e recebo minha peça?</summary><p>Tudo é combinado no direct do Instagram: você envia o pedido montado aqui, confirmamos o valor e o prazo de produção, e combinamos pagamento e entrega na mesma conversa.</p></details>
+  <details class="faq"><summary>Quanto custa uma encomenda?</summary><p>Depende do modelo, do tamanho e dos materiais — por isso o valor é fechado no direct, antes de começar, sem surpresa. Montar o pedido aqui não custa nada e não é compromisso de compra.</p></details>
+  <details class="faq"><summary>Posso pedir uma peça que vi no perfil?</summary><p>Pode! É só montar a encomenda parecida aqui e escrever nos detalhes qual post ou foto foi a referência — ou me mandar a foto direto no direct.</p></details>
+  <details class="faq"><summary>Vocês fazem em outras cores e tamanhos?</summary><p>Sim, essa é a graça do feito à mão: escolha entre as 14 cores do montador ou peça outra nos detalhes. Tamanhos e medidas também podem ser adaptados na conversa.</p></details>
+  <details class="faq"><summary>E se for para presente?</summary><p>Marque a ocasião "Presente", adicione a embalagem e o cartão com mensagem nos extras, e escreva nos detalhes para quem é. A peça já sai pronta para entregar.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta-panel">
+    <div>
+      <h2>Viu algo no Instagram e se apaixonou?</h2>
+      <p>Me manda no direct qual foi a peça: eu refaço para você nas suas cores e medidas, ou criamos uma versão só sua a partir dela.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#montar">Montar minha encomenda</a>
+        <a class="btn btn-outline" href="https://ig.me/m/olivaatelierr" target="_blank" rel="noopener">Chamar no direct</a>
+      </div>
+    </div>
+    <img src="assets/real-bolsa.jpg" alt="Bolsa de crochê marrom em fio grosso, do feed do Oliva Atelier"/>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot-grid">
+  <div><b>Oliva Atelier</b> · Crochê artesanal e peças autorais<br/>Encomendas pelo direct do Instagram — feito à mão, ponto a ponto, para você.</div>
+  <div class="foot-links">
+    <a href="#pecas">Peças</a><a href="#montar">Montar encomenda</a><a href="#faq">Dúvidas</a>
+    <a href="https://www.instagram.com/olivaatelierr" target="_blank" rel="noopener">@olivaatelierr ↗</a>
+  </div>
+</div></div></footer>
+
+<a class="float-ig" href="https://ig.me/m/olivaatelierr" target="_blank" rel="noopener" aria-label="Falar com a Oliva Atelier no Instagram"><svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 11a4.4 4.4 0 1 1 0-8.7 4.4 4.4 0 0 1 0 8.7zm6.9-11.3a1.6 1.6 0 1 0 0 3.1 1.6 1.6 0 0 0 0-3.1z"/></svg></a>
+<div class="toast" id="toast">Prontinho!</div>
+
+<script>
+var IG_USER = "olivaatelierr";
+var CATS = [
+  {id:"bolsa", name:"Bolsa", img:"assets/real-vinho.jpg",
+   models:[
+     {id:"mao", name:"Bolsa de mão estruturada", desc:"Em fio grosso, com ou sem pingentes"},
+     {id:"tote", name:"Bolsa tote / sacola", desc:"Espaçosa, para o dia a dia"},
+     {id:"tiracolo", name:"Bolsa tiracolo", desc:"Com alça transversal"},
+     {id:"clutch", name:"Clutch / bolsinha", desc:"Para festa e ocasiões especiais"},
+     {id:"mochila", name:"Mochilinha", desc:"Prática e charmosa"}],
+   sizes:["Compacta","Média","Grande"]},
+  {id:"amigurumi", name:"Amigurumi", img:"assets/real-ami.jpg",
+   models:[
+     {id:"coelho", name:"Coelhinho(a)", desc:"O clássico mais pedido"},
+     {id:"urso", name:"Ursinho(a)", desc:"Para abraçar e decorar"},
+     {id:"boneca", name:"Boneca personalizada", desc:"Com roupinha e acessórios"},
+     {id:"pet", name:"Meu pet em amigurumi", desc:"Seu bichinho em versão fofinha"},
+     {id:"tema", name:"Personagem / tema livre", desc:"Conte a ideia nos detalhes"}],
+   sizes:["Mini · ±15 cm","Médio · ±25 cm","Grande · ±35 cm"]},
+  {id:"casa", name:"Casa & Decor", img:"assets/casa.jpg",
+   models:[
+     {id:"almofada", name:"Almofada decorativa", desc:"Quadradinhos ou ponto liso"},
+     {id:"manta", name:"Manta de sofá", desc:"Para aconchegar a sala"},
+     {id:"tapete", name:"Tapete artesanal", desc:"Redondo ou retangular"},
+     {id:"cesto", name:"Cesto organizador", desc:"Para mantas, brinquedos e fios"},
+     {id:"sousplat", name:"Jogo de sousplat", desc:"Mesa posta com carinho"}],
+   sizes:["Pequena","Média","Sob medida"]},
+  {id:"presente", name:"Presente", img:"assets/presente.jpg",
+   models:[
+     {id:"buque", name:"Buquê eterno", desc:"Flores de crochê que nunca murcham"},
+     {id:"kit", name:"Kit presente", desc:"Peça + cartão + embalagem"},
+     {id:"chaveiro", name:"Chaveiro personalizado", desc:"Lembrancinha com inicial ou tema"},
+     {id:"guirlanda", name:"Guirlanda / enfeite", desc:"Para porta, parede ou árvore"},
+     {id:"surpresa", name:"Peça surpresa da Oliva", desc:"Eu crio algo único para a pessoa"}],
+   sizes:["Simples","Completo","Luxo"]}
+];
+var COLORS = [
+  {id:"oliva", name:"Verde Oliva", hex:"#77813F"},
+  {id:"salvia", name:"Verde Sálvia", hex:"#A9B795"},
+  {id:"menta", name:"Verde Menta", hex:"#9CC5A1"},
+  {id:"vinho", name:"Vinho", hex:"#7C2D3E"},
+  {id:"terracota", name:"Terracota", hex:"#C06B4A"},
+  {id:"chocolate", name:"Chocolate", hex:"#6B4232"},
+  {id:"cru", name:"Cru", hex:"#E8DCC8"},
+  {id:"areia", name:"Areia", hex:"#D9C3A3"},
+  {id:"mostarda", name:"Mostarda", hex:"#D9A441"},
+  {id:"rosacha", name:"Rosa Chá", hex:"#DCA9A4"},
+  {id:"rosaantigo", name:"Rosa Antigo", hex:"#C48B96"},
+  {id:"azulceu", name:"Azul Céu", hex:"#9DB8C4"},
+  {id:"lilas", name:"Lilás", hex:"#B3A4C8"},
+  {id:"preto", name:"Preto", hex:"#2B2B2B"}
+];
+var EXTRAS = [
+  {id:"bordado", name:"Nome bordado na peça", desc:"Escreva o nome nos detalhes do pedido"},
+  {id:"embalagem", name:"Embalagem para presente", desc:"Caixa/saquinho bonito com laço"},
+  {id:"cartao", name:"Cartão com mensagem", desc:"Sua mensagem escrita à mão"},
+  {id:"chaveirox", name:"Chaveiro combinando", desc:"Um mini da sua peça para acompanhar"},
+  {id:"forro", name:"Forro interno (bolsas)", desc:"Acabamento interno em tecido"},
+  {id:"pingentes", name:"Pingentes e charms", desc:"Detalhes pendurados, estilo Oliva"}
+];
+var PRESETS = {
+  bolsaVinho:{cat:"bolsa", model:"mao", size:"Média", main:"vinho", accent:null, extras:["pingentes"]},
+  coelhoSalvia:{cat:"amigurumi", model:"coelho", size:"Médio · ±25 cm", main:"cru", accent:"salvia", extras:[]},
+  buqueEterno:{cat:"presente", model:"buque", size:"Completo", main:"rosacha", accent:"oliva", extras:["embalagem","cartao"]}
+};
+var state = { cat:"bolsa", model:"mao", size:"Média", main:"vinho", accent:null, colorMode:"main", extras:{}, occasion:"Para mim", qty:1 };
+EXTRAS.forEach(function(e){ state.extras[e.id]=false; });
+
+function catObj(){ return CATS.find(function(c){return c.id===state.cat;}); }
+function modelObj(){ return catObj().models.find(function(m){return m.id===state.model;}); }
+function colorObj(id){ return COLORS.find(function(c){return c.id===id;}); }
+
+function renderCats(){
+  var el=document.getElementById("catGrid"); el.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.className="cat-btn"+(c.id===state.cat?" active":"");
+    b.innerHTML="<img src='"+c.img+"' alt=''/><b>"+c.name+"</b>";
+    b.onclick=function(){ setCat(c.id); };
+    el.appendChild(b);
+  });
+}
+function setCat(id){
+  state.cat=id; var c=catObj();
+  state.model=c.models[0].id; state.size=c.sizes[1]||c.sizes[0];
+  renderAll();
+}
+function renderModels(){
+  var el=document.getElementById("modelGrid"); el.innerHTML="";
+  catObj().models.forEach(function(m){
+    var b=document.createElement("button"); b.type="button"; b.className="model-btn"+(m.id===state.model?" active":"");
+    b.innerHTML="<b>"+m.name+"</b><span>"+m.desc+"</span>";
+    b.onclick=function(){ state.model=m.id; renderAll(); };
+    el.appendChild(b);
+  });
+}
+function renderSizes(){
+  var el=document.getElementById("sizeRow"); el.innerHTML="";
+  catObj().sizes.forEach(function(s){
+    var b=document.createElement("button"); b.type="button"; b.className="chip"+(s===state.size?" active":"");
+    b.textContent=s;
+    b.onclick=function(){ state.size=s; renderAll(); };
+    el.appendChild(b);
+  });
+  var lab=document.createElement("span"); lab.style.cssText="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-left:6px;color:var(--muted)";
+  lab.innerHTML="Quantidade <select id='qtySel' style='min-height:44px;border-radius:12px;border:1px solid var(--line-strong);padding:0 10px;font-weight:700;background:var(--surface);color:var(--ink);font-family:inherit'><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>";
+  el.appendChild(lab);
+  var sel=lab.querySelector("select"); sel.value=String(state.qty);
+  sel.onchange=function(){ state.qty=parseInt(sel.value,10)||1; renderSummary(); };
+}
+function renderSwatches(){
+  var el=document.getElementById("swatches"); el.innerHTML="";
+  if(state.colorMode==="accent"){
+    var none=document.createElement("button"); none.type="button"; none.className="swatch"+(state.accent===null?" active":"");
+    none.innerHTML="<i style='background:repeating-linear-gradient(45deg,#eee 0 6px,#ccc 6px 12px)'></i><span>Sem detalhes</span>";
+    none.onclick=function(){ state.accent=null; renderAll(); };
+    el.appendChild(none);
+  }
+  COLORS.forEach(function(c){
+    var current = state.colorMode==="main" ? state.main : state.accent;
+    var b=document.createElement("button"); b.type="button"; b.className="swatch"+(c.id===current?" active":"");
+    b.innerHTML="<i style='background:"+c.hex+"'></i><span>"+c.name+"</span>";
+    b.onclick=function(){ state[state.colorMode]=c.id; renderAll(); };
+    el.appendChild(b);
+  });
+  document.getElementById("modeMain").classList.toggle("active", state.colorMode==="main");
+  document.getElementById("modeAccent").classList.toggle("active", state.colorMode==="accent");
+}
+function renderPreview(){
+  var c=catObj();
+  document.getElementById("previewImg").src=c.img;
+  document.getElementById("previewLabel").textContent=c.name+" · "+modelObj().name;
+  var main=colorObj(state.main);
+  document.getElementById("yarnMain").setAttribute("fill", main.hex);
+  document.getElementById("mainColorName").textContent=main.name;
+  document.getElementById("accentColorName").textContent=state.accent?colorObj(state.accent).name:"Sem detalhes";
+}
+function renderExtras(){
+  var el=document.getElementById("extrasList"); el.innerHTML="";
+  EXTRAS.forEach(function(e){
+    var lab=document.createElement("label"); lab.className="extra";
+    lab.innerHTML="<input type='checkbox' "+(state.extras[e.id]?"checked":"")+"/><span><b>"+e.name+"</b><span>"+e.desc+"</span></span>";
+    lab.querySelector("input").onchange=function(ev){ state.extras[e.id]=ev.target.checked; renderSummary(); };
+    el.appendChild(lab);
+  });
+}
+function renderSummary(){
+  var el=document.getElementById("summaryLines"); var html="";
+  html+="<div class='summary-line'><span>Peça</span><b>"+catObj().name+"</b></div>";
+  html+="<div class='summary-line'><span>Modelo</span><b>"+modelObj().name+"</b></div>";
+  html+="<div class='summary-line'><span>Tamanho</span><b>"+state.size+"</b></div>";
+  html+="<div class='summary-line'><span>Cor principal</span><b>"+colorObj(state.main).name+"</b></div>";
+  html+="<div class='summary-line'><span>Detalhes</span><b>"+(state.accent?colorObj(state.accent).name:"—")+"</b></div>";
+  html+="<div class='summary-line'><span>Quantidade</span><b>"+state.qty+"</b></div>";
+  EXTRAS.filter(function(e){return state.extras[e.id];}).forEach(function(e){
+    html+="<div class='summary-line'><span>Extra</span><b>"+e.name+"</b></div>";
+  });
+  html+="<div class='summary-line'><span>Ocasião</span><b>"+state.occasion+"</b></div>";
+  el.innerHTML=html;
+}
+function renderAll(){ renderCats(); renderModels(); renderSizes(); renderSwatches(); renderPreview(); renderSummary(); }
+function showToast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show");},3200); }
+
+function orderMessage(){
+  var name=document.getElementById("custName").value.trim();
+  var forWho=document.getElementById("custFor").value.trim();
+  var date=document.getElementById("custDate").value;
+  var notes=document.getElementById("custNotes").value.trim();
+  var L=[];
+  L.push("Olá, Oliva Atelier! Montei minha encomenda pelo site 💚");
+  L.push("");
+  L.push("🧶 MINHA PEÇA");
+  L.push("• Tipo: "+catObj().name);
+  L.push("• Modelo: "+modelObj().name);
+  L.push("• Tamanho: "+state.size);
+  L.push("• Cor principal: "+colorObj(state.main).name);
+  L.push("• Cor dos detalhes: "+(state.accent?colorObj(state.accent).name:"sem detalhes"));
+  L.push("• Quantidade: "+state.qty);
+  L.push("• Ocasião: "+state.occasion);
+  var ex=EXTRAS.filter(function(e){return state.extras[e.id];});
+  if(ex.length){ L.push(""); L.push("EXTRAS:"); ex.forEach(function(e){ L.push("• "+e.name); }); }
+  L.push("");
+  if(name) L.push("Meu nome: "+name);
+  if(forWho) L.push("Para quem é: "+forWho);
+  if(date){ var p=date.split("-"); L.push("Data desejada: "+p[2]+"/"+p[1]+"/"+p[0]); }
+  if(notes) L.push("Detalhes: "+notes);
+  L.push("");
+  L.push("Pode me passar o valor e o prazo? Obrigada!");
+  return L.join("\n");
+}
+function copyOrder(done){
+  var txt=orderMessage();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); });
+  } else {
+    var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done(ok);
+  }
+}
+document.getElementById("dmBtn").onclick=function(){
+  var name=document.getElementById("custName").value.trim();
+  if(!name){ showToast("Escreva seu nome para eu saber quem está encomendando"); document.getElementById("custName").focus(); return; }
+  copyOrder(function(ok){
+    showToast(ok ? "Pedido copiado! Cole na conversa que vai abrir" : "Vou abrir o direct — confira o resumo no botão Copiar pedido");
+    setTimeout(function(){ window.open("https://ig.me/m/"+IG_USER, "_blank"); }, ok?500:0);
+  });
+};
+document.getElementById("copyBtn").onclick=function(){
+  copyOrder(function(ok){ showToast(ok ? "Pedido copiado! É só colar no direct" : "Não consegui copiar — tente de novo"); });
+};
+document.getElementById("modeMain").onclick=function(){ state.colorMode="main"; renderSwatches(); };
+document.getElementById("modeAccent").onclick=function(){ state.colorMode="accent"; renderSwatches(); };
+document.getElementById("surpriseBtn").onclick=function(){
+  var a=COLORS[Math.floor(Math.random()*COLORS.length)];
+  var b=a; while(b.id===a.id){ b=COLORS[Math.floor(Math.random()*COLORS.length)]; }
+  state.main=a.id; state.accent=b.id; renderAll();
+  showToast("Combinação da Oliva: "+a.name+" com "+b.name);
+};
+document.querySelectorAll("#occasionRow .chip").forEach(function(c){
+  c.onclick=function(){ document.querySelectorAll("#occasionRow .chip").forEach(function(x){x.classList.remove("active");}); c.classList.add("active"); state.occasion=c.getAttribute("data-occ"); renderSummary(); };
+});
+document.querySelectorAll("[data-goto-cat]").forEach(function(a){
+  a.addEventListener("click", function(){ setCat(a.getAttribute("data-goto-cat")); });
+});
+document.querySelectorAll(".preset").forEach(function(p){
+  p.onclick=function(){
+    var pr=PRESETS[p.getAttribute("data-preset")]; if(!pr) return;
+    state.cat=pr.cat; state.model=pr.model; state.size=pr.size; state.main=pr.main; state.accent=pr.accent;
+    EXTRAS.forEach(function(e){ state.extras[e.id]=pr.extras.indexOf(e.id)>=0; });
+    renderExtras(); renderAll(); showToast("Encomenda aplicada! Veja o resumo e finalize");
+    document.getElementById("montar").scrollIntoView({behavior:"smooth"});
+  };
+});
+renderExtras(); renderAll();
+</script>
+</body>
+</html>
